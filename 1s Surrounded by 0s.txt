@@ -1,0 +1,39 @@
+class Solution:
+    def cntOnes(self, grid):
+        n = len(grid)
+        m = len(grid[0])
+
+        visited = [[False] * m for _ in range(n)]
+
+        directions = [(1, 0), (-1, 0), (0, 1), (0, -1)]
+
+        def dfs(r, c):
+            visited[r][c] = True
+
+            for dr, dc in directions:
+                nr = r + dr
+                nc = c + dc
+
+                if 0 <= nr < n and 0 <= nc < m:
+                    if grid[nr][nc] == 1 and not visited[nr][nc]:
+                        dfs(nr, nc)
+
+        # Remove all boundary connected 1s
+        for i in range(n):
+            for j in range(m):
+
+                if (i == 0 or i == n - 1 or j == 0 or j == m - 1):
+
+                    if grid[i][j] == 1 and not visited[i][j]:
+                        dfs(i, j)
+
+        # Count remaining 1s
+        ans = 0
+
+        for i in range(n):
+            for j in range(m):
+
+                if grid[i][j] == 1 and not visited[i][j]:
+                    ans += 1
+
+        return ans
